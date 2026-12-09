@@ -23,9 +23,9 @@ export interface EntreeDerobee {
 export interface DonneesAnnee {
   annee: number;
   /**
-   * Nomenclature historique du RPG (2015-2022), tirée de la table IGN RPG.2022:codes_cultures :
-   * pas de chapitre, pas de catégorie écorégime, catégorie de surface (TA, PP ou CP) déduite du groupe RPG.
-   * Un code absent de cette table est cherché dans la campagne suivante.
+   * Campagne d’avant la PAC 2023 (2015-2022) : fichier data.gouv de l’année complété par la table IGN
+   * RPG.2022:codes_cultures. Pas de catégorie écorégime ni de précisions ; pas de chapitre avant 2020.
+   * Un code absent est cherché dans les campagnes suivantes.
    */
   historique?: true;
   cultures: Record<string, EntreeCulture>;
@@ -43,7 +43,7 @@ export interface Options {
    * Campagne PAC. Absente : on cherche de la plus récente à la plus ancienne et on garde la première
    * qui connaît le code. Présente : on prend cette campagne, ou la plus proche en dessous si elle
    * n’est pas couverte (la plus ancienne si l’année demandée est antérieure à toutes).
-   * De 2015 à 2022 : table IGN RPG.2022:codes_cultures, puis campagne 2023 pour les codes absents.
+   * De 2015 à 2022 : un code absent de la campagne est cherché dans les campagnes suivantes.
    */
   annee?: number;
 }

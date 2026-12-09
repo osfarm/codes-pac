@@ -30,18 +30,20 @@ describe('validation des YAML contre le schéma', () => {
     expect(v({ BTH: { ...ok, corrections: { libelle: { valeur_source: 'Y' } } } })).toBe(false); // motif manquant
   });
 
-  it('chaque campagne a des cultures et des chapitres (sauf la nomenclature historique, sans notice)', () => {
+  it('chaque campagne a des cultures, et des chapitres à partir de 2020', () => {
     for (const a of annees) {
       const d = lireAnnee(a);
       expect(Object.keys(d.cultures).length).toBeGreaterThan(100);
-      if (!lireCampagne(a).historique) expect(Object.keys(d.chapitres).length).toBeGreaterThan(10);
+      if (a >= 2020) expect(Object.keys(d.chapitres).length).toBeGreaterThan(10);
     }
   });
 
-  it('nomenclature historique 2015-2022 : 352 codes de la table IGN', () => {
-    expect(annees).toContain(2022);
-    expect(lireCampagne(2022)).toMatchObject({ historique: true, premiere_annee: 2015 });
-    expect(Object.keys(lireAnnee(2022).cultures)).toHaveLength(352);
+  it('campagnes 2015 à 2022 : historiques, avec tous les codes de la table IGN', () => {
+    for (let a = 2015; a <= 2022; a++) {
+      expect(annees).toContain(a);
+      expect(lireCampagne(a)).toEqual({ historique: true });
+      expect(Object.keys(lireAnnee(a).cultures).length).toBeGreaterThanOrEqual(352);
+    }
   });
 
   it('le schéma de campagne.yml rejette les clés inconnues', () => {

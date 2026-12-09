@@ -1,0 +1,2553 @@
+# Cultures principales – campagne PAC 2018.
+# Une entrée par code, triée par code. Sources : voir SOURCES.md.
+# Les champs « note » et « corrections » sont saisis à la main et conservés par « npm run import ».
+
+ACA:
+  libelle: Autre culture non précisée dans la liste (admissible)
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+ACP:
+  libelle: Autre culture pérenne
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+  hors_notice: true
+
+AGR:
+  libelle: Agrume
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+AIL:
+  libelle: Ail
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+ANA:
+  libelle: Ananas
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+ANE:
+  libelle: Aneth
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+ANG:
+  libelle: Angélique
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+ANI:
+  libelle: Anis
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+ARA:
+  libelle: Arachide
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+ART:
+  libelle: Artichaut
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+AUB:
+  libelle: Aubergine
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+AVH:
+  libelle: Avoine d’hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+AVO:
+  libelle: Avocat
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+AVP:
+  libelle: Avoine de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+BAR:
+  libelle: Bardane
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+BAS:
+  libelle: Basilic
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+BCA:
+  libelle: Banane créole (fruit et légume) - autre
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BCF:
+  libelle: Banane créole (fruit et légume) - fermage
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BCI:
+  libelle: Banane créole (fruit et légume) - indivision
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BCP:
+  libelle: Banane créole (fruit et légume) - propriété ou faire valoir direct
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BCR:
+  libelle: Banane créole (fruit et légume) - réforme foncière
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BDH:
+  libelle: Blé dur d’hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+BDP:
+  libelle: Blé dur de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+BDT:
+  libelle: Blé dur de printemps semé tardivement (après le 31/05)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+BEA:
+  libelle: Banane export - autre
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BEF:
+  libelle: Banane export - fermage
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BEI:
+  libelle: Banane export - indivision
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BEP:
+  libelle: Banane export - propriété ou faire valoir direct
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BER:
+  libelle: Banane export - réforme foncière
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+BFP:
+  libelle: "Bordure : Bande admissible le long d'une forêt avec production"
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+BFS:
+  libelle: "Bordure : Bande admissible le long d'une forêt sans production"
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+BLT:
+  libelle: Bleuet
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+BOP:
+  libelle: Bois pâturé
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 17
+
+BOR:
+  libelle: 'Bordure : Bordure de champ'
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+BRH:
+  libelle: Bourrache de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+BRO:
+  libelle: Brôme de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+BTA:
+  libelle: 'Bordure : Bande tampon'
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+BTH:
+  libelle: Blé tendre d’hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 1
+
+BTN:
+  libelle: Betterave non fourragère / Bette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+BTP:
+  libelle: Blé tendre de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 1
+
+BUR:
+  libelle: Bugle rampant
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+BVF:
+  libelle: Betterave fourragère
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+CAB:
+  libelle: Caroube
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 22
+
+CAC:
+  libelle: Café / Cacao
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 20 (Vergers).
+
+CAE:
+  libelle: Châtaigneraie entretenue par des porcins ou des petites ruminants
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+CAF:
+  libelle: Carotte fourragère
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+CAG:
+  libelle: Autre céréale d'un autre genre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CAR:
+  libelle: Carotte
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CAV:
+  libelle: Carvi
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CBT:
+  libelle: Cerise bigarreau pour transformation
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+CCN:
+  libelle: Concombre / Cornichon
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CCT:
+  libelle: Courgette / Citrouille
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CEE:
+  libelle: Chênaie entretenue par des porcins ou des petites ruminants
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+CEL:
+  libelle: Céleri
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CES:
+  libelle: Chicorée / Endive / Scarole
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CGF:
+  libelle: Autre céréale du genre Fagopyrum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CGH:
+  libelle: Autre céréale du genre Phalaris
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CGO:
+  libelle: Autre céréale du genre Sorghum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CGP:
+  libelle: Autre céréale du genre Panicum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CGS:
+  libelle: Autre céréale du genre Setaria
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CHA:
+  libelle: Autre céréale d'hiver du genre Avena
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CHF:
+  libelle: Chou fourrager
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+CHH:
+  libelle: Autre céréale d'hiver du genre Hordeum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CHR:
+  libelle: Chardon Marie
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CHS:
+  libelle: Autre céréale d'hiver du genre Secale
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CHT:
+  libelle: Autre céréale d'hiver du genre Triticum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CHU:
+  libelle: Chou
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CHV:
+  libelle: Chanvre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 9
+
+CIB:
+  libelle: Ciboulette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CID:
+  libelle: 'Cultures conduites en inter-rangs : 2 cultures représentant chacune plus de 25 %'
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+CIT:
+  libelle: 'Cultures conduites en inter-rangs : 3 cultures représentant chacune plus de 25 %'
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+CMB:
+  libelle: Courge musquée / Butternut
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CML:
+  libelle: Cameline
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CMM:
+  libelle: Camomille
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CNE:
+  libelle: Chênaie non entretenue par des porcins ou des petits ruminants
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+  hors_notice: true
+
+CPA:
+  libelle: Autre céréale de printemps du genre Avena
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CPH:
+  libelle: Autre céréale de printemps du genre Hordeum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CPL:
+  libelle: Fourrage composée de céréales et/ou de protéagineux (en proportion < 50%) et/ou de légumineuses (en proportion < 50%)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+CPS:
+  libelle: Autre céréale de printemps du genre Secale
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CPT:
+  libelle: Autre céréale de printemps du genre Triticum
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CPZ:
+  libelle: Autre céréale de printemps du genre Zea
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+CRA:
+  libelle: Cresson alénois de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CRD:
+  libelle: Coriandre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CRF:
+  libelle: Cerfeuil
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CRN:
+  libelle: Cornille
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CRS:
+  libelle: Cresson
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CSA:
+  libelle: Canne à sucre - autre
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 26
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 26 (Canne à sucre).
+
+CSE:
+  libelle: Chanvre sans étiquette conforme
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 9
+  hors_notice: true
+
+CSF:
+  libelle: Canne à sucre - fermage
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 26
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 26 (Canne à sucre).
+
+CSI:
+  libelle: Canne à sucre - indivision
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 26
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 26 (Canne à sucre).
+
+CSP:
+  libelle: Canne à sucre - propriété ou faire valoir direct
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 26
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 26 (Canne à sucre).
+
+CSR:
+  libelle: Canne à sucre - réforme foncière
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 26
+  corrections:
+    categorie_surface:
+      valeur_source: null
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 26 (Canne à sucre).
+
+CSS:
+  libelle: Cultures sous serre hors-sol
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+CTG:
+  libelle: Châtaigne
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 22
+
+CUA:
+  libelle: Culture sous abattis
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+CUM:
+  libelle: Cumin
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CUR:
+  libelle: Curcuma
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+CZH:
+  libelle: Colza d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 5
+
+CZP:
+  libelle: Colza de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 5
+
+DOL:
+  libelle: Dolique
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+DTY:
+  libelle: Dactyle de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+EPE:
+  libelle: Épeautre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+EPI:
+  libelle: Epinard
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+EST:
+  libelle: Estragon
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+FAG:
+  libelle: Autre fourrage annuel d'un autre genre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FET:
+  libelle: Fétuque de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FEV:
+  libelle: Fève
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+FF5:
+  libelle: Féverole fourragère implantée pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FF6:
+  libelle: Féverole fourragère implantée pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FF7:
+  libelle: Féverole fourragère implantée pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FF8:
+  libelle: Féverole fourragère implantée pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FFO:
+  libelle: Autre féverole fourragère
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FLA:
+  libelle: Autre légume ou fruit annuel
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+FLO:
+  libelle: Fléole de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FLP:
+  libelle: Autre légume ou fruit pérenne
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+FNO:
+  libelle: Fenouil
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+FNU:
+  libelle: Fenugrec
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+FRA:
+  libelle: Fraise
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+FSG:
+  libelle: Autre plante fourragère sarclée d'un autre genre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+FVL:
+  libelle: Féverole
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+FVT:
+  libelle: Féverole semée tardivement (après le 31/05)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+  hors_notice: true
+
+GAI:
+  libelle: Gaillet
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+GER:
+  libelle: Géranium
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 25
+  hors_notice: true
+
+GES:
+  libelle: Gesse
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+GFP:
+  libelle: Autre graminée fourragère pure de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+HAR:
+  libelle: Haricot / Flageolet
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+HBL:
+  libelle: Houblon
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+HPC:
+  libelle: Horticulture ornementale de plein champ
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+HSA:
+  libelle: Horticulture ornementale sous abri
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+J5M:
+  libelle: Jachères de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 11
+
+J6P:
+  libelle: Jachère de 6 ans ou plus
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 11
+
+J6S:
+  libelle: Jachère de 6 ans ou plus déclarée comme SIE
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 11
+
+JNO:
+  libelle: Jachère noire
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 11
+  corrections:
+    categorie_surface:
+      valeur_source: --
+      motif: Catégorie absente du fichier data.gouv 2018 ; déduite du groupe RPG 11 (Gel (surfaces gelées sans production)).
+
+JO5:
+  libelle: Jarosse implantée pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+JO6:
+  libelle: Jarosse implantée pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+JO7:
+  libelle: Jarosse implantée pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+JO8:
+  libelle: Jarosse implantée pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+JOD:
+  libelle: Jarosse déshydratée
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+JOS:
+  libelle: Autre jarosse
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LAV:
+  libelle: Lavande / Lavandin
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+LBF:
+  libelle: Laitue / Batavia / Feuille de chêne
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+LDH:
+  libelle: Lupin doux d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+LDP:
+  libelle: Lupin doux de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+LDT:
+  libelle: Lupin doux de printemps semé tardivement (après le 31/05)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+  hors_notice: true
+
+LEC:
+  libelle: Lentille cultivée (non fourragère)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 15
+
+LEF:
+  libelle: Lentille fourragère
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LFH:
+  libelle: Autre lupin fourrager d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LFP:
+  libelle: Autre lupin fourrager de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LH5:
+  libelle: Lupin fourrager d'hiver implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LH6:
+  libelle: Lupin fourrager d'hiver implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LH7:
+  libelle: Lupin fourrager d'hiver implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LH8:
+  libelle: Lupin fourrager d’hiver implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LIF:
+  libelle: Lin fibres
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 9
+
+LIH:
+  libelle: Lin non textile d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+LIP:
+  libelle: Lin non textile de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+LO7:
+  libelle: Lotier implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LO8:
+  libelle: Lotier implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LOT:
+  libelle: Autre lotier
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LP5:
+  libelle: Lupin fourrager de printemps implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LP6:
+  libelle: Lupin fourrager de printemps implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LP7:
+  libelle: Lupin fourrager de printemps implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LP8:
+  libelle: Lupin fourrager de printemps implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LSA:
+  libelle: Légume sous abri
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+LU5:
+  libelle: Luzerne implantée pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LU6:
+  libelle: Luzerne implantée pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LU7:
+  libelle: Luzerne implantée pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LU8:
+  libelle: Luzerne implantée pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LUD:
+  libelle: Luzerne déshydratée
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+LUZ:
+  libelle: Autre luzerne
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MAC:
+  libelle: Mâche
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+MAV:
+  libelle: Mauve
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+MC5:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2015 et de céréales
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MC6:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2016 et de céréales
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MC7:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2017 et de céréales et d'oléagineux
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MC8:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2018 et de céréales
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MCR:
+  libelle: Mélange de céréales
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+MCT:
+  libelle: Miscanthus
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+ME5:
+  libelle: Mélilot implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ME6:
+  libelle: Mélilot implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ME7:
+  libelle: Mélilot implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ME8:
+  libelle: Mélilot implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MED:
+  libelle: Mélilot déshydraté
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MEL:
+  libelle: Autre mélilot
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MH5:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2015 et d'herbacées ou de graminée fourragères
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MH6:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2016 et d'herbacées ou de graminée fourragères
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MH7:
+  libelle: Mélange de légumineuses fourragères prépondérantes au semis implantées pour la récolte 2017 et d'herbacées ou de graminée fourragères
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MI7:
+  libelle: Minette implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MI8:
+  libelle: Minette implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MID:
+  libelle: Maïs doux
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 2
+
+MIE:
+  libelle: Maïs ensilage
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 2
+
+MIN:
+  libelle: Autre minette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MIS:
+  libelle: Maïs
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 2
+
+ML5:
+  libelle: Mélange de légumineuses fourragères implantées pour la récolte 2015 (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ML6:
+  libelle: Mélange de légumineuses fourragères implantées pour la récolte 2016 (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ML7:
+  libelle: Mélange de légumineuses fourragères implantées pour la récolte 2017 (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+ML8:
+  libelle: Mélange de légumineuses fourragères implantées pour la récolte 2018 (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MLC:
+  libelle: Mélange de légumineuses fourragères prépondérantes et de céréales et/ou d’oléagineux
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+  hors_notice: true
+
+MLD:
+  libelle: Mélanges de légumineuses déshydratées (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MLF:
+  libelle: Mélange de légumineuses fourragères (entre elles)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+  hors_notice: true
+
+MLG:
+  libelle: Mélange de légumineuses prépondérantes au semis et de graminées fourragères de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MLI:
+  libelle: Mélisse
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+MLO:
+  libelle: Melon
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+MLP:
+  libelle: Millepertuis
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+MLS:
+  libelle: Mélange de légumineuses non fourragères prépondérantes et de céréales et/ou d'oléagineux
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+  hors_notice: true
+
+MLT:
+  libelle: Millet
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+MOH:
+  libelle: Moha
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+MOL:
+  libelle: Mélange d'oléagineux
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+MOT:
+  libelle: Moutarde
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+MPA:
+  libelle: Autre mélange de plantes fixant l'azote
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+MPC:
+  libelle: Mélanges de protéagineux prépondérants (pois et/ou lupin et/ou féverole) et de céréales
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+MPP:
+  libelle: Mélange de protéagineux (pois et/ou lupin et/ou féverole)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+MPT:
+  libelle: Mélange de protéagineux semés tardivement (après le 31/05)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+  hors_notice: true
+
+MRG:
+  libelle: Marguerite
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+MRJ:
+  libelle: Marjolaine / Origan
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+MRS:
+  libelle: Marais salant
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+MTH:
+  libelle: Menthe
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+NOS:
+  libelle: Noisette
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 22
+
+NOX:
+  libelle: Noix
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 22
+
+NVE:
+  libelle: Navette d'été
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+NVF:
+  libelle: Navet fourrager
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+NVH:
+  libelle: Navette d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+NVT:
+  libelle: Navet
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+NYG:
+  libelle: Nyger
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+OAG:
+  libelle: Autre oléagineux d'un autre genre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OEH:
+  libelle: Autre oléagineux d'espèce Helianthus
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OEI:
+  libelle: Oeillette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OHN:
+  libelle: Autre oléagineux d'hiver d'espèce Brassica napus
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OHR:
+  libelle: Autre oléagineux d'hiver d'espèce Brassica rapa
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OIG:
+  libelle: Oignon / Echalotte
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+OLI:
+  libelle: Oliveraie
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 23
+
+OPN:
+  libelle: Autre oléagineux de printemps d'espèce Brassica napus
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+OPR:
+  libelle: Autre oléagineux de printemps d'espèce Brassica rapa
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+ORH:
+  libelle: Orge d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 3
+
+ORP:
+  libelle: Orge de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 3
+
+ORT:
+  libelle: Ortie
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+OSE:
+  libelle: Oseille
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PAG:
+  libelle: Autre protéagineux d'un autre genre
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+PAN:
+  libelle: Panais
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PAQ:
+  libelle: Pâquerette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PAR:
+  libelle: Plante aromatique (autre que vanille)
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PAS:
+  libelle: Pastèque
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PAT:
+  libelle: Paturin commun de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PCH:
+  libelle: Pois chiche
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 15
+
+PCL:
+  libelle: Phacélie de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+PEP:
+  libelle: Pépinière
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+PFH:
+  libelle: Autre pois fourrager d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PFP:
+  libelle: Autre pois fourrager de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PFR:
+  libelle: Petit fruit rouge
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+PH5:
+  libelle: Pois fourrager d'hiver implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PH6:
+  libelle: Pois fourrager d'hiver implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PH7:
+  libelle: Pois fourrager d'hiver implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PH8:
+  libelle: Pois fourrager d’hiver implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PHI:
+  libelle: Pois d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+PIS:
+  libelle: Pistache
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 22
+
+PMD:
+  libelle: Plante médicinale
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PMV:
+  libelle: Primevère
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+POR:
+  libelle: Poireau
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+POT:
+  libelle: Potiron / Potimarron
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PP5:
+  libelle: Pois fourrager de printemps implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PP6:
+  libelle: Pois fourrager de printemps implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PP7:
+  libelle: Pois fourrager de printemps implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PP8:
+  libelle: Pois fourrager de printemps implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+PPA:
+  libelle: Autres plante ornementale et PPAM annuelles
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PPF:
+  libelle: Plante à parfum (autre que géranium et vétiver)
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PPH:
+  libelle: Prairie permanente - herbe prédominante (ressources fourragères ligneuses absentes ou peu fréquentes)
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 18
+
+PPO:
+  libelle: Petits pois
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PPP:
+  libelle: Autres plante ornementale et PPAM pérennes
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PPR:
+  libelle: Pois de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+
+PPT:
+  libelle: Pois de printemps semé tardivement (après le 31/05)
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 8
+  hors_notice: true
+
+PRL:
+  libelle: Prairie en rotation longue (6 ans ou plus)
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 18
+
+PRU:
+  libelle: Prune d'Ente pour transformation
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+PSE:
+  libelle: Pensée
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PSL:
+  libelle: Persil
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PSN:
+  libelle: Psyllium noir de Provence
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PSY:
+  libelle: Plantain psyllium
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+PTC:
+  libelle: Pomme de terre de consommation
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PTF:
+  libelle: Pomme de terre féculière
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PTR:
+  libelle: Autre prairie temporaire de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 19
+
+PVP:
+  libelle: Poivron / Piment
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+PVT:
+  libelle: Pêche Pavie pour transformation
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+PWT:
+  libelle: Poire Williams pour transformation
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+RDF:
+  libelle: Radis fourrager
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+RDI:
+  libelle: Radis
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+RGA:
+  libelle: Ray-grass de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 19
+
+RIZ:
+  libelle: Riz
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 14
+
+ROM:
+  libelle: Romarin
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+ROQ:
+  libelle: Roquette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+ROS:
+  libelle: Roselière
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+RUT:
+  libelle: Rutabaga
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+RVI:
+  libelle: Restructuration du vignoble
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 21
+
+SA5:
+  libelle: Sainfoin implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SA6:
+  libelle: Sainfoin implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SA7:
+  libelle: Sainfoin implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SA8:
+  libelle: Sainfoin implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SAD:
+  libelle: Sainfoin déshydraté
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SAI:
+  libelle: Autre sainfoin
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SBO:
+  libelle: Surface boisée sur une ancienne terre agricole
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+SE5:
+  libelle: Serradelle implantée pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SE6:
+  libelle: Serradelle implantée pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SE7:
+  libelle: Serradelle implantée pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SE8:
+  libelle: Serradelle implantée pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SED:
+  libelle: Serradelle déshydratée
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SER:
+  libelle: Autre serradelle
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+SFI:
+  libelle: Salsifis
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+SGE:
+  libelle: Sauge
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+SGH:
+  libelle: Seigle d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+SGP:
+  libelle: Seigle de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+SNA:
+  libelle: Surface non agricole non visible sur l’orthophotographie
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+  hors_notice: true
+
+SNE:
+  libelle: Surface agricole temporairement non exploitée
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+SOG:
+  libelle: Sorgho
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+SOJ:
+  libelle: Soja
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 7
+
+SPH:
+  libelle: Surface pastorale – herbe prédominante et ressources fourragères ligneuses présentes
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 17
+
+SPL:
+  libelle: Surface pastorale - ressources fourragères ligneuses prédominantes
+  chapitre: null
+  categorie_surface: PP
+  categorie_ecoregime: null
+  groupe_rpg: 17
+
+SRI:
+  libelle: Sariette
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+SRS:
+  libelle: Sarrasin
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+TAB:
+  libelle: Tabac
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+TBT:
+  libelle: Tubercule tropical
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+TCR:
+  libelle: Taillis à courte rotation
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+THY:
+  libelle: Thym
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+TOM:
+  libelle: Tomate
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+TOP:
+  libelle: Topinambour
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+TOT:
+  libelle: Tomate pour transformation
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+TR5:
+  libelle: Trèfle implanté pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TR6:
+  libelle: Trèfle implanté pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TR7:
+  libelle: Trèfle implanté pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TR8:
+  libelle: Trèfle implanté pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TRD:
+  libelle: Trèfle déshydraté
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TRE:
+  libelle: Autre trèfle
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+TRN:
+  libelle: Tournesol
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 6
+
+TRU:
+  libelle: Truffière (chênaie de plants mycorhizés)
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+TTH:
+  libelle: Triticale d'hiver
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+TTP:
+  libelle: Triticale de printemps
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 4
+
+VAL:
+  libelle: Valériane
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+VE5:
+  libelle: Vesce implantée pour la récolte 2015
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VE6:
+  libelle: Vesce implantée pour la récolte 2016
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VE7:
+  libelle: Vesce implantée pour la récolte 2017
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VE8:
+  libelle: Vesce implantée pour la récolte 2018
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VED:
+  libelle: Vesce déshydraté
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VER:
+  libelle: Véronique
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 25
+
+VES:
+  libelle: Autre vesce
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+VET:
+  libelle: Vétiver
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+
+VGD:
+  libelle: Verger (DOM)
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+  hors_notice: true
+
+VNB:
+  libelle: Vanille sous bois
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+VNL:
+  libelle: Vanille
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+VNV:
+  libelle: Vanille verte
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+VRC:
+  libelle: 'Vigne : raisins de cuve'
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 21
+
+VRG:
+  libelle: Verger (fruits non transformés)
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 20
+
+VRN:
+  libelle: 'Vigne : raisins de cuve non en production'
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 21
+
+VRT:
+  libelle: 'Vigne : raisins de table'
+  chapitre: null
+  categorie_surface: CP
+  categorie_ecoregime: null
+  groupe_rpg: 21
+
+XFE:
+  libelle: X-Festulolium de 5 ans ou moins
+  chapitre: null
+  categorie_surface: TA
+  categorie_ecoregime: null
+  groupe_rpg: 16
+
+YLA:
+  libelle: Ylang-ylang
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 24
+
+ZZZ:
+  libelle: Culture inconnue
+  chapitre: null
+  categorie_surface: null
+  categorie_ecoregime: null
+  groupe_rpg: 28
+  hors_notice: true

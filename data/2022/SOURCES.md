@@ -1,29 +1,27 @@
-# Sources – nomenclature historique 2015-2022
+# Sources – campagne 2022
 
-Ce dossier ne correspond pas à une notice telepac. Il reprend la **nomenclature des codes cultures du RPG en vigueur de 2015 à 2022**, telle que l’IGN la diffuse avec le RPG 2022. Toutes les sources ont été récupérées le **9 décembre 2026**.
+Campagne d’avant la PAC 2023 : `campagne.yml` contient `historique: true`. Toutes les sources ont été récupérées le **9 décembre 2026**.
 
 | Fichier | Source | URL |
 |---|---|---|
-| `cultures.yml`, `groupes.yml` | IGN, Géoplateforme, couche WFS `RPG.2022:codes_cultures` (352 codes ; champs `code`, `libelle`, `code_groupe`, `libelle_groupe`). Licence Ouverte v2.0. | https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=RPG.2022:codes_cultures&OUTPUTFORMAT=application/json&COUNT=5000 |
-
-`chapitres.yml` et `derobees.yml` sont vides : la table ne donne ni chapitre ni culture dérobée. Pour les dérobées, l’API utilise la campagne 2023.
+| `cultures.yml` (libellés, catégories de surface, chapitres), `derobees.yml`, `chapitres.yml` | data.gouv.fr, jeu « Codes cultures PAC », fichier `n-cultures-2022.ods`. Licence Ouverte. | https://static.data.gouv.fr/resources/codes-cultures-pac/20231027-093117/n-cultures-2022.ods |
+| `groupe_rpg`, `groupes.yml`, codes `hors_notice` | IGN, Géoplateforme, couche WFS `RPG.2022:codes_cultures` (nomenclature du RPG 2015-2022, 352 codes). Licence Ouverte v2.0. | https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=RPG.2022:codes_cultures&OUTPUTFORMAT=application/json&COUNT=5000 |
 
 ## Commandes utilisées
 
 ```sh
 curl -o codes_cultures_2022.json "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=RPG.2022:codes_cultures&OUTPUTFORMAT=application/json&COUNT=5000"
-npm run import-historique -- 2022 codes_cultures_2022.json
+npm run import-historique -- 2022 n-cultures-2022.ods --codes-ign codes_cultures_2022.json
 ```
 
-## Utilisation par l’API
-
-`campagne.yml` contient `historique: true`. Pour une année demandée jusqu’à 2022, l’API cherche d’abord le code dans cette table, puis dans la campagne 2023 s’il en est absent. Sans année, les campagnes 2023 à 2026 restent prioritaires ; cette table ne sert que pour les codes qu’elles ne connaissent pas (`MIE`, `J6S`, `FF5`…).
+Résultat : 2022 : 352 cultures (dont 72 de la table IGN seule), 44 dérobées, 15 chapitres ; catégorie déduite du groupe : 19 ; sans catégorie : 29 ; absents de la table IGN (sans groupe) : 0.
 
 ## Écarts et choix
 
-- **Codes absents de 2023-2026.** 225 des 352 codes ne figurent dans aucune campagne 2023-2026 : par exemple `J6S` (jachère de 6 ans ou plus déclarée comme surface d’intérêt écologique), `MIE` (maïs ensilage), `FF5`/`FF6`…, et les codes « semé tardivement ».
-- **Codes dont le sens a changé en 2023.** Par exemple, `MPC` désignait un mélange de protéagineux prépondérants et de céréales ; depuis 2023, c’est un mélange multi-espèces avec légumineuses à graines prépondérantes, sans graminées prairiales. `JNO` désignait la jachère noire ; c’est maintenant la jachère sanitaire. Pour les années jusqu’à 2022, c’est le libellé de cette table qui s’applique.
-- **Catégorie de surface.** La table n’en donne pas. Elle est déduite du groupe RPG : `TA` pour les groupes 1 à 16 (céréales, oléagineux, protéagineux, plantes à fibres, gel, riz, légumineuses à grains, fourrage) et 19 (prairies temporaires) ; `PP` pour les groupes 17 (estives et landes) et 18 (prairies permanentes) ; `CP` pour les groupes 20 (vergers), 21 (vignes), 22 (fruits à coque), 23 (oliviers) et 26 (canne à sucre). Pour les groupes 24, 25 et 28, qui mêlent plusieurs catégories, elle vaut `null`. Les règles sont dans `scripts/import-historique.mjs`. À noter : `ANA` (ananas, groupe 20) devient `CP`, alors que la campagne 2023 le classe en `TA`.
+- **Chapitres.** Le fichier numérote les chapitres « 1 » à « 15 » ; ils sont notés « 1.1 » à « 1.15 » (partie 1 de la notice), comme dans les autres campagnes. Les 44 lignes sans numéro du chapitre « Liste des cultures dérobées pour les SIE » forment `derobees.yml`.
+- **Groupes RPG.** Le fichier ne donne pas de groupe. Les libellés des groupes viennent de la table IGN.
+- **Codes absents du fichier.** Les codes de la table IGN absents du fichier 2022 sont ajoutés avec `hors_notice: true` et le libellé de la table IGN. Cette table couvre toute la période 2015-2022 : certains de ces codes n’étaient pas encore, ou plus, en usage en 2022.
+- **Catégorie de surface.** Celle du fichier quand il la donne. Quand elle est vide ou vaut « -- », elle est déduite du groupe RPG : `TA` pour les groupes 1 à 16 et 19, `PP` pour 17 et 18, `CP` pour 20 à 23 et 26 ; elle reste `null` pour les groupes 24, 25 et 28, qui mêlent plusieurs catégories. Pour les codes du fichier, la déduction est consignée dans un bloc `corrections`. Règles : `CATEGORIE_PAR_GROUPE` dans `scripts/import-historique.mjs`.
 - **Pas de catégorie écorégime** (les écorégimes datent de 2023), ni de précisions.
-- **Libellés** repris tels quels, avec les apostrophes droites ou typographiques et les coquilles de la source (ex. `AIL` « Aïl »).
-- **Une seule table pour 2015-2022.** Un code créé en cours de période figure dans la table 2022 même pour les années où il n’existait pas encore.
+- **Libellés** repris tels quels du fichier (apostrophes droites ou typographiques comprises) ; ils diffèrent parfois de ceux de la table IGN (ex. « Jachère de 6 ans ou plus déclarée comme SIE »).
+- **Codes dont le sens a changé en 2023**, par exemple `MPC` (mélange de protéagineux prépondérants et de céréales) ou `JNO` (jachère noire) : c’est le libellé de 2022 qui s’applique ici.

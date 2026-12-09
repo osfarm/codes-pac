@@ -49,6 +49,76 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./2015": {
+      "import": {
+        "types": "./dist/annees/2015.d.ts",
+        "default": "./dist/annees/2015.js"
+      },
+      "require": {
+        "types": "./dist/annees/2015.d.cts",
+        "default": "./dist/annees/2015.cjs"
+      }
+    },
+    "./2016": {
+      "import": {
+        "types": "./dist/annees/2016.d.ts",
+        "default": "./dist/annees/2016.js"
+      },
+      "require": {
+        "types": "./dist/annees/2016.d.cts",
+        "default": "./dist/annees/2016.cjs"
+      }
+    },
+    "./2017": {
+      "import": {
+        "types": "./dist/annees/2017.d.ts",
+        "default": "./dist/annees/2017.js"
+      },
+      "require": {
+        "types": "./dist/annees/2017.d.cts",
+        "default": "./dist/annees/2017.cjs"
+      }
+    },
+    "./2018": {
+      "import": {
+        "types": "./dist/annees/2018.d.ts",
+        "default": "./dist/annees/2018.js"
+      },
+      "require": {
+        "types": "./dist/annees/2018.d.cts",
+        "default": "./dist/annees/2018.cjs"
+      }
+    },
+    "./2019": {
+      "import": {
+        "types": "./dist/annees/2019.d.ts",
+        "default": "./dist/annees/2019.js"
+      },
+      "require": {
+        "types": "./dist/annees/2019.d.cts",
+        "default": "./dist/annees/2019.cjs"
+      }
+    },
+    "./2020": {
+      "import": {
+        "types": "./dist/annees/2020.d.ts",
+        "default": "./dist/annees/2020.js"
+      },
+      "require": {
+        "types": "./dist/annees/2020.d.cts",
+        "default": "./dist/annees/2020.cjs"
+      }
+    },
+    "./2021": {
+      "import": {
+        "types": "./dist/annees/2021.d.ts",
+        "default": "./dist/annees/2021.js"
+      },
+      "require": {
+        "types": "./dist/annees/2021.d.cts",
+        "default": "./dist/annees/2021.cjs"
+      }
+    },
     "./2022": {
       "import": {
         "types": "./dist/annees/2022.d.ts",

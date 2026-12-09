@@ -4,7 +4,7 @@ Conversion des **codes cultures PAC** (`BTH`, `PPH`, `DPH`…) en libellés et m
 
 Le package sert à lire le **Registre parcellaire graphique** (RPG) de l’IGN (champs `CODE_CULTU`, `CODE_GROUP`, `CULTURE_D1`, `CULTURE_D2`), les exports telepac / ISIS et les déclarations PAC.
 
-- Campagnes **2023 à 2026** (nouvelle PAC : écorégimes, BCAE 8), et **nomenclature historique du RPG 2015-2022** (table IGN `RPG.2022:codes_cultures`).
+- Campagnes **2023 à 2026** (nouvelle PAC : écorégimes, BCAE 8) et **2015 à 2022** (RPG d’avant 2023 : fichiers data.gouv de chaque année, complétés par la table IGN `RPG.2022:codes_cultures`).
 - **Aucune dépendance** au runtime. Fonctionne avec Node (ESM et CJS), dans le navigateur, avec les bundlers, dans un nœud Code n8n, avec Deno et Bun.
 - Le dictionnaire est en **YAML lisible**. Il est compilé en JSON et en CSV, réutilisables hors JavaScript (Python, SQL, QGIS).
 - Chaque donnée a une source citée dans `data/<année>/SOURCES.md`.
@@ -51,17 +51,17 @@ decodeParcelle({ CODE_CULTU: 'BTH', CODE_GROUP: '1', CULTURE_D1: 'DPH', CULTURE_
 | `getPrecision(culture, precision, { annee? })` | libellé d’un code précision ou `null`. Le même code n’a pas le même sens d’une culture à l’autre : `001` vaut « Récolte en grains » pour BTH et « Prairie essentiellement de fauche » pour PPH. |
 | `decodeParcelle(parcelle, { annee? })` | `{ culture, groupe, derobee_1, derobee_2, inconnus }`. Les noms de champs RPG sont acceptés en majuscules ou en minuscules. |
 | `searchCultures(texte, { annee?, limite? })` | cultures dont le libellé contient les mots cherchés, ou dont le code correspond |
-| `anneesDisponibles()` | `[2022, 2023, 2024, 2025, 2026]` (2022 : nomenclature 2015-2022) |
+| `anneesDisponibles()` | `[2015, 2016, …, 2026]` |
 | `donneesAnnee(annee)` | données brutes d’une campagne |
 
 **Choix de la campagne.** Chaque résultat indique la campagne utilisée (`annee`) et celle demandée (`annee_demandee`).
 
 - **Sans `annee`** : recherche de la campagne la plus récente vers la plus ancienne ; la première qui connaît le code l’emporte. Par exemple, `getDerobee('DPH')` renvoie 2025, car les dérobées 2026 ne sont pas encore publiées par l’IGN.
 - **Avec `annee`** : cette campagne, ou la plus proche en dessous si elle n’est pas couverte (2030 → 2026). Une année antérieure à toutes prend la plus ancienne.
-- **De 2015 à 2022** : d’abord la table IGN `RPG.2022:codes_cultures` (résultat avec `annee: 2022`), puis la campagne 2023 pour les codes absents de cette table. Voir ci-dessous.
+- **De 2015 à 2022** : un code absent de la campagne demandée est cherché dans les campagnes suivantes, jusqu’à 2023. Voir ci-dessous.
 - Quand l’IGN n’a pas encore publié les groupes RPG d’une campagne, `groupe_rpg` vient de la campagne précédente, avec son année dans `groupe_rpg.annee`.
 
-### Années 2015 à 2022 (RPG historique)
+### Campagnes 2015 à 2022
 
 Avant 2023, le RPG utilise une autre nomenclature : 352 codes, dont 225 n’existent plus depuis 2023, par exemple `J6S` (jachère de 6 ans ou plus déclarée comme surface d’intérêt écologique), `MIE` (maïs ensilage), `FF5`/`FF6`… et les codes « semé tardivement ». Certains codes ont aussi changé de sens en 2023 :
 
@@ -69,14 +69,22 @@ Avant 2023, le RPG utilise une autre nomenclature : 352 codes, dont 225 n’exis
 getCulture('JNO', { annee: 2020 }).libelle;   // 'Jachère noire'
 getCulture('JNO', { annee: 2024 }).libelle;   // 'Jachère sanitaire imposée par l’administration'
 getCulture('MPC', { annee: 2020 }).libelle;   // 'Mélange de protéagineux (…) prépondérants semés avant le 31/05 et de céréales'
-getCulture('MIE');                            // sans année : connu seulement de la table historique (annee: 2022)
+getCulture('J6P', { annee: 2017 }).categorie_surface;   // 'CP' (fichier data.gouv 2017)
+getCulture('J6P', { annee: 2021 }).categorie_surface;   // 'PP'
+getCulture('MIE');                            // sans année : dernière campagne qui le connaît (annee: 2022)
 ```
 
-Pour toute année jusqu’à 2022, l’API cherche le code dans la table IGN `RPG.2022:codes_cultures`, puis dans la campagne 2023 s’il en est absent. Ces résultats ont `annee: 2022`. Ils n’ont ni chapitre, ni catégorie écorégime, ni précisions. La catégorie de surface est déduite du groupe RPG : `TA` pour les groupes 1 à 16 et 19, `PP` pour les groupes 17 et 18, `CP` pour les groupes 20 à 23 et 26. Pour les groupes 24, 25 et 28, qui mêlent plusieurs catégories, elle vaut `null`. Les dérobées viennent de la campagne 2023.
+Chaque campagne de 2015 à 2022 vient du fichier `n-cultures-<année>.ods` du jeu data.gouv « Codes cultures PAC » : libellé et catégorie de surface de l’année, chapitre à partir de 2020, cultures dérobées en 2021 et 2022. Elle est complétée par la table IGN `RPG.2022:codes_cultures` :
+
+- **Groupe RPG** : celui de la table IGN, qui est la grille utilisée dans les parcelles du RPG dès 2015. Les fichiers 2015-2019 donnent une autre grille, qui n’est pas reprise.
+- **Codes absents du fichier de l’année** : ajoutés depuis la table IGN, avec `hors_notice: true`.
+- **Catégorie de surface absente** du fichier (vide ou « -- », surtout pour les cultures des DOM) : déduite du groupe RPG. `TA` pour les groupes 1 à 16 et 19, `PP` pour 17 et 18, `CP` pour 20 à 23 et 26 ; `null` pour 24, 25 et 28, qui mêlent plusieurs catégories.
+
+Ces campagnes n’ont ni catégorie écorégime ni précisions. Avant 2021, les dérobées viennent de la campagne 2021. Un code inconnu de la campagne demandée est cherché dans les suivantes, jusqu’à 2023 : le champ `annee` du résultat indique la campagne utilisée.
 
 ### Ne charger qu’une campagne
 
-Le point d’entrée principal embarque toutes les campagnes (environ 245 ko non compressé). Pour n’en charger qu’une (environ 55 ko) :
+Le point d’entrée principal embarque toutes les campagnes (environ 640 ko non compressé, 75 ko en gzip). Pour n’en charger qu’une (environ 55 ko) :
 
 ```js
 import { getCulture } from '@osfarm/codes-pac/2025';
@@ -98,27 +106,6 @@ Chaque point d’entrée est un module ESM autonome, sans import :
   import { getCulture } from 'https://cdn.jsdelivr.net/npm/@osfarm/codes-pac@0.1.0/dist/annees/2025.js';
   console.log(getCulture('PPH').libelle);
 </script>
-```
-
-### Nœud Code n8n
-
-Sur une instance auto-hébergée, installer le package à côté de n8n et l’autoriser avec `NODE_FUNCTION_ALLOW_EXTERNAL=@osfarm/codes-pac`. Ensuite, par exemple pour des parcelles RPG :
-
-```js
-const { decodeParcelle } = require('@osfarm/codes-pac');
-
-return $input.all().map((item) => {
-  const p = decodeParcelle(item.json, { annee: 2024 });
-  return {
-    json: {
-      ...item.json,
-      culture: p.culture?.libelle ?? null,
-      categorie_surface: p.culture?.categorie_surface ?? null,
-      groupe: p.groupe?.libelle ?? null,
-      derobees: [p.derobee_1?.libelle, p.derobee_2?.libelle].filter(Boolean).join(' + '),
-    },
-  };
-});
 ```
 
 ### Deno, Bun
@@ -174,7 +161,7 @@ QGIS ou SQL : charger `2024.csv` comme table et faire une jointure entre `code` 
 ```
 data/
   schema/                 # schémas JSON (validés en CI)
-  2022/                   # nomenclature historique du RPG 2015-2022 (table IGN, campagne.yml : historique: true)
+  2015/ … 2022/           # campagnes d’avant 2023 (campagne.yml : historique: true)
   2023/ 2024/ 2025/ 2026/ # un dossier complet par campagne, sans héritage
     cultures.yml          # cultures principales, avec leurs précisions
     derobees.yml          # cultures dérobées (RPG : CULTURE_D1, CULTURE_D2)
@@ -228,7 +215,7 @@ Les données viennent de sources publiques. Le détail par campagne, avec URL et
 
 - **Codes cultures PAC**, data.gouv.fr (DRAAF Auvergne-Rhône-Alpes / SSP, puis MAASA/SSP) : https://www.data.gouv.fr/fr/datasets/codes-cultures-pac/. Licence Ouverte.
 - **Notices telepac « Cultures et précisions »**, ministère de l’Agriculture : https://www.telepac.agriculture.gouv.fr/. Ces notices servent de vérification et de source pour les précisions 2023-2024.
-- **Registre parcellaire graphique**, IGN : tables de référence REF_CULTURES_GROUPES_CULTURES et REF_CULTURES_DEROBEES, couche WFS `RPG.2022:codes_cultures` (nomenclature 2015-2022), descriptif de contenu RPG 3.0 (https://data.geopf.fr/annexes/ressources/documentation/). Licence Ouverte v2.0.
+- **Registre parcellaire graphique**, IGN : tables de référence REF_CULTURES_GROUPES_CULTURES et REF_CULTURES_DEROBEES, couche WFS `RPG.2022:codes_cultures` (nomenclature 2015-2022, pour les groupes et les codes absents des fichiers data.gouv), descriptif de contenu RPG 3.0 (https://data.geopf.fr/annexes/ressources/documentation/). Licence Ouverte v2.0.
 
 Les données dérivées (`data/`, `dist/data/`) sont diffusées aux conditions de la **Licence Ouverte / Open Licence** d’Etalab, avec mention des sources ci-dessus.
 

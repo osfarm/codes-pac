@@ -92,17 +92,17 @@ npm run build
 
 Ouvrir une PR. La CI relance validation, lint, tests et build.
 
-## Nomenclature historique 2015-2022
+## Campagnes 2015 à 2022
 
-`data/2022` ne suit pas le cycle annuel. Il contient la table IGN `RPG.2022:codes_cultures`, valable de 2015 à 2022, et son `campagne.yml` vaut `historique: true`. Avec ce drapeau, la validation accepte des codes sans chapitre ni catégorie, et l’API cherche dans la campagne suivante les codes absents de la table. Pour régénérer le dossier :
+Ces campagnes ne bougent plus. Chacune vient du fichier `n-cultures-<année>.ods` du jeu data.gouv, complété par la table IGN `RPG.2022:codes_cultures` (groupes RPG, codes absents du fichier, catégorie de surface manquante déduite du groupe). Leur `campagne.yml` vaut `historique: true` : la validation y accepte des codes sans chapitre ni catégorie, et l’API cherche dans les campagnes suivantes un code qu’elles ne connaissent pas. Pour les régénérer :
 
 ```sh
 curl -o codes_cultures_2022.json "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=RPG.2022:codes_cultures&OUTPUTFORMAT=application/json&COUNT=5000"
-npm run import-historique -- 2022 codes_cultures_2022.json --dry-run
-npm run import-historique -- 2022 codes_cultures_2022.json
+npm run import-historique -- 2018 n-cultures-2018.ods --codes-ign codes_cultures_2022.json --dry-run
+npm run import-historique -- 2018 n-cultures-2018.ods --codes-ign codes_cultures_2022.json
 ```
 
-La catégorie de surface (`TA`, `PP` ou `CP`) est déduite du groupe RPG, avec la table `CATEGORIE_PAR_GROUPE` de `scripts/import-historique.mjs`. Les champs `note` sont conservés.
+Les URL exactes de chaque fichier sont dans `data/<année>/SOURCES.md`. Les règles de déduction de la catégorie sont dans `CATEGORIE_PAR_GROUPE` (`scripts/import-historique.mjs`) ; chaque déduction faite sur un code du fichier est consignée dans un bloc `corrections`. Les champs `note` sont conservés.
 
 ## D’où viennent les données ?
 
@@ -130,6 +130,6 @@ La catégorie de surface (`TA`, `PP` ou `CP`) est déduite du groupe RPG, avec l
 | `groupes.yml` | `CODE_GROUP` → libellé |
 | `chapitres.yml` | numéro de chapitre de la notice → intitulé |
 | `SOURCES.md` | sources, URL, dates, écarts |
-| `campagne.yml` | facultatif : `historique: true` pour une nomenclature tirée d’une table IGN, sans notice |
+| `campagne.yml` | facultatif : `historique: true` pour une campagne d’avant 2023 (2015-2022) |
 
 Les schémas sont dans `data/schema/`. Après une modification à la main, `npm run validate` indique le fichier, le code et le champ en erreur.

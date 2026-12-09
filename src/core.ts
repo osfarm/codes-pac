@@ -38,8 +38,11 @@ export function creerApi(catalogue: readonly DonneesAnnee[]) {
     if (annee === undefined || annee === null) return [...couvertes].reverse();
     let i = 0;
     while (i + 1 < couvertes.length && couvertes[i + 1].annee <= annee) i++;
-    // Nomenclature historique (2015-2022) : les codes absents sont cherchés dans la campagne suivante.
-    return couvertes[i].historique && couvertes[i + 1] ? [couvertes[i], couvertes[i + 1]] : [couvertes[i]];
+    // Campagnes d’avant 2023 : un code absent est cherché dans les campagnes suivantes, jusqu’à la
+    // première campagne non historique (2023) comprise.
+    const res = [couvertes[i]];
+    for (let j = i; couvertes[j].historique && j + 1 < couvertes.length; j++) res.push(couvertes[j + 1]);
+    return res;
   }
 
   const demandee = (o?: Options) => (o?.annee === undefined || o?.annee === null ? null : Number(o.annee));

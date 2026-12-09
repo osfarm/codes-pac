@@ -60,10 +60,9 @@ export function lireCampagne(annee) {
 }
 
 const comparerCles = (a, b) => {
-  const na = Number(a);
-  const nb = Number(b);
-  if (!Number.isNaN(na) && !Number.isNaN(nb) && String(na) === String(a) && String(nb) === String(b)) {
-    return na - nb;
+  // Entiers, puis numéros de chapitre (« 1.2 » avant « 1.10 », segment par segment).
+  if (/^\d+$/.test(a) && /^\d+$/.test(b) && String(Number(a)) === a && String(Number(b)) === b) {
+    return Number(a) - Number(b);
   }
   if (/^\d+(\.\d+)*$/.test(a) && /^\d+(\.\d+)*$/.test(b)) {
     const pa = a.split('.').map(Number);

@@ -6,13 +6,8 @@
   "additionalProperties": false,
   "properties": {
     "historique": {
-      "description": "Nomenclature historique du RPG, tirée d’une table IGN, sans notice : ni chapitre ni catégorie écorégime. Pour une année demandée couverte par cette campagne, un code absent est cherché dans la campagne suivante.",
+      "description": "Campagne d’avant la PAC 2023 : chapitre et catégorie de surface peuvent manquer, pas de catégorie écorégime. Pour une année demandée couverte par cette campagne, un code absent est cherché dans les campagnes suivantes.",
       "const": true
-    },
-    "premiere_annee": {
-      "description": "Première campagne couverte par cette nomenclature (information).",
-      "type": "integer",
-      "minimum": 2000
     }
   }
 }
