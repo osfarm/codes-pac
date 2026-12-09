@@ -72,7 +72,7 @@ getCulture('MPC', { annee: 2020 }).libelle;   // 'Mélange de protéagineux (…
 getCulture('MIE');                            // sans année : connu seulement de la table historique (annee: 2022)
 ```
 
-Pour toute année jusqu’à 2022, l’API cherche le code dans la table IGN `RPG.2022:codes_cultures`, puis dans la campagne 2023 s’il en est absent. Ces résultats ont `annee: 2022`. Ils n’ont ni chapitre, ni catégorie écorégime, ni précisions. La catégorie de surface est déduite du groupe RPG : `PP` pour les groupes 17 et 18, `CP` pour les groupes 20 à 23 et 26. Pour les autres groupes, elle vaut `null`. Les dérobées viennent de la campagne 2023.
+Pour toute année jusqu’à 2022, l’API cherche le code dans la table IGN `RPG.2022:codes_cultures`, puis dans la campagne 2023 s’il en est absent. Ces résultats ont `annee: 2022`. Ils n’ont ni chapitre, ni catégorie écorégime, ni précisions. La catégorie de surface est déduite du groupe RPG : `TA` pour les groupes 1 à 16 et 19, `PP` pour les groupes 17 et 18, `CP` pour les groupes 20 à 23 et 26. Pour les groupes 24, 25 et 28, qui mêlent plusieurs catégories, elle vaut `null`. Les dérobées viennent de la campagne 2023.
 
 ### Ne charger qu’une campagne
 

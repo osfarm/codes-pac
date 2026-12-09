@@ -24,7 +24,7 @@ export interface DonneesAnnee {
   annee: number;
   /**
    * Nomenclature historique du RPG (2015-2022), tirée de la table IGN RPG.2022:codes_cultures :
-   * pas de chapitre, pas de catégorie écorégime, catégorie de surface PP ou CP déduite du groupe RPG.
+   * pas de chapitre, pas de catégorie écorégime, catégorie de surface (TA, PP ou CP) déduite du groupe RPG.
    * Un code absent de cette table est cherché dans la campagne suivante.
    */
   historique?: true;

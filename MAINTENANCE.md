@@ -102,7 +102,7 @@ npm run import-historique -- 2022 codes_cultures_2022.json --dry-run
 npm run import-historique -- 2022 codes_cultures_2022.json
 ```
 
-La catégorie de surface (`PP` ou `CP`) est déduite du groupe RPG, avec la table `CATEGORIE_PAR_GROUPE` de `scripts/import-historique.mjs`. Les champs `note` sont conservés.
+La catégorie de surface (`TA`, `PP` ou `CP`) est déduite du groupe RPG, avec la table `CATEGORIE_PAR_GROUPE` de `scripts/import-historique.mjs`. Les champs `note` sont conservés.
 
 ## D’où viennent les données ?
 

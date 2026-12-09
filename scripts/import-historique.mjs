@@ -6,14 +6,31 @@
 //
 // Écrit data/<année>/cultures.yml, groupes.yml, chapitres.yml (vide), derobees.yml (vide) et campagne.yml.
 // La table ne donne que code, libellé et groupe. La catégorie de surface est déduite du groupe RPG
-// (PP ou CP, sinon null) : voir CATEGORIE_PAR_GROUPE. Les champs « note » existants sont conservés.
+// (TA, PP ou CP, sinon null) : voir CATEGORIE_PAR_GROUPE. Les champs « note » existants sont conservés.
 import fs from 'node:fs';
 import { lire, ecrire, cheminFichier } from './lib/donnees.mjs';
 
-/** Groupes RPG dont tous les codes sont des prairies permanentes (PP) ou des cultures permanentes (CP). */
+/**
+ * Catégorie de surface déduite du groupe RPG. Les groupes 24, 25 et 28 mêlent plusieurs catégories :
+ * leurs codes restent à null.
+ */
 export const CATEGORIE_PAR_GROUPE = {
+  1: 'TA', // Blé tendre
+  2: 'TA', // Maïs grain et ensilage
+  3: 'TA', // Orge
+  4: 'TA', // Autres céréales
+  5: 'TA', // Colza
+  6: 'TA', // Tournesol
+  7: 'TA', // Autres oléagineux
+  8: 'TA', // Protéagineux
+  9: 'TA', // Plantes à fibres
+  11: 'TA', // Gel (surfaces gelées sans production)
+  14: 'TA', // Riz
+  15: 'TA', // Légumineuses à grains
+  16: 'TA', // Fourrage
   17: 'PP', // Estives et landes
   18: 'PP', // Prairies permanentes
+  19: 'TA', // Prairies temporaires
   20: 'CP', // Vergers
   21: 'CP', // Vignes
   22: 'CP', // Fruits à coque

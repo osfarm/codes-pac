@@ -153,7 +153,7 @@ describe('nomenclature historique 2015-2022 (table IGN RPG.2022:codes_cultures)'
     expect(getCulture('MIE', { annee: 2019 })).toMatchObject({
       libelle: 'Maïs ensilage',
       groupe_rpg: { code: 2, annee: 2022 },
-      categorie_surface: null,
+      categorie_surface: 'TA',
       categorie_ecoregime: null,
     });
     expect(getCulture('J6S', { annee: 2016 })?.groupe_rpg?.code).toBe(11);
@@ -166,11 +166,13 @@ describe('nomenclature historique 2015-2022 (table IGN RPG.2022:codes_cultures)'
     expect(getCulture('JNO')?.annee).toBe(DERNIERE);
     expect(getCulture('MPC', { annee: 2021 })?.libelle).toMatch(/^Mélange de protéagineux/);
   });
-  it('catégorie PP / CP déduite du groupe RPG', () => {
+  it('catégorie TA / PP / CP déduite du groupe RPG', () => {
     expect(getCulture('PPH', { annee: 2020 })?.categorie_surface).toBe('PP');
     expect(getCulture('SPL', { annee: 2020 })?.categorie_surface).toBe('PP');
     expect(getCulture('VRC', { annee: 2020 })?.categorie_surface).toBe('CP');
-    expect(getCulture('BTH', { annee: 2020 })?.categorie_surface).toBeNull();
+    expect(getCulture('BTH', { annee: 2020 })?.categorie_surface).toBe('TA');
+    expect(getCulture('PTR', { annee: 2020 })?.categorie_surface).toBe('TA'); // groupe 19
+    expect(getCulture('ACA', { annee: 2020 })?.categorie_surface).toBeNull(); // groupe 28 : catégories mêlées
   });
   it('code absent de la table : repli sur la campagne 2023', () => {
     const c = getCulture('JAC', { annee: 2020 });
