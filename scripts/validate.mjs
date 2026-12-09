@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { anneesDisponibles, cheminFichier, DOSSIER_DATA, FICHIERS, RACINE } from './lib/donnees.mjs';
+import { anneesDisponibles, cheminFichier, DOSSIER_DATA, FICHIERS, lireCampagne, RACINE } from './lib/donnees.mjs';
 
 const DOSSIER_SCHEMAS = path.join(DOSSIER_DATA, 'schema');
 
@@ -15,7 +15,7 @@ export function creerValidateurs() {
     ajv.addSchema(JSON.parse(fs.readFileSync(path.join(DOSSIER_SCHEMAS, f), 'utf8')));
   }
   return Object.fromEntries(
-    FICHIERS.map((n) => [n, ajv.getSchema(`https://codes-pac/schema/${n}.schema.json`)]),
+    [...FICHIERS, 'campagne'].map((n) => [n, ajv.getSchema(`https://codes-pac/schema/${n}.schema.json`)]),
   );
 }
 
@@ -49,6 +49,19 @@ export function validerAnnee(annee, validateurs = creerValidateurs()) {
     const i = cles.findIndex((k, j) => k !== triees[j]);
     if (i >= 0) erreurs.push(`${rel(nom)} : entrées non triées (« ${cles[i]} » devrait venir après « ${triees[i]} »)`);
   }
+  // campagne.yml : facultatif.
+  let historique = false;
+  if (fs.existsSync(cheminFichier(annee, 'campagne'))) {
+    try {
+      const campagne = lireCampagne(annee);
+      if (!validateurs.campagne(campagne)) {
+        for (const e of validateurs.campagne.errors) erreurs.push(`${rel('campagne')} : ${e.instancePath || '/'} ${e.message}`);
+      }
+      historique = campagne.historique === true;
+    } catch (e) {
+      erreurs.push(e.message);
+    }
+  }
   if (!fs.existsSync(path.join(DOSSIER_DATA, String(annee), 'SOURCES.md'))) {
     erreurs.push(`data/${annee}/SOURCES.md : fichier manquant`);
   }
@@ -59,8 +72,9 @@ export function validerAnnee(annee, validateurs = creerValidateurs()) {
     if (e.chapitre != null && !(e.chapitre in chapitres)) {
       erreurs.push(`${rel('cultures')} : ${code}.chapitre « ${e.chapitre} » absent de chapitres.yml`);
     }
-    if (e.chapitre == null && !e.hors_notice) erreurs.push(`${rel('cultures')} : ${code} sans chapitre doit avoir hors_notice: true`);
-    if (e.categorie_surface == null && !e.hors_notice) {
+    // Nomenclature historique (table IGN, sans notice) : ni chapitre, ni catégorie pour tous les codes.
+    if (e.chapitre == null && !e.hors_notice && !historique) erreurs.push(`${rel('cultures')} : ${code} sans chapitre doit avoir hors_notice: true`);
+    if (e.categorie_surface == null && !e.hors_notice && !historique) {
       erreurs.push(`${rel('cultures')} : ${code}.categorie_surface ne peut être null que pour un code hors notice (sinon ajouter une note)`);
     }
     if (e.groupe_rpg != null && !(String(e.groupe_rpg) in groupes)) {

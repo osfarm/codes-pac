@@ -54,6 +54,11 @@ export function lireAnnee(annee) {
   return Object.fromEntries(FICHIERS.map((n) => [n, lire(annee, n)]));
 }
 
+/** Paramètres facultatifs de la campagne (data/<année>/campagne.yml), ex. { historique: true }. */
+export function lireCampagne(annee) {
+  return lire(annee, 'campagne');
+}
+
 const comparerCles = (a, b) => {
   const na = Number(a);
   const nb = Number(b);

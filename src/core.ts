@@ -36,8 +36,10 @@ export function creerApi(catalogue: readonly DonneesAnnee[]) {
     const couvertes = parAnnee.filter((d) => Object.keys(d[table]).length > 0);
     if (!couvertes.length) return [];
     if (annee === undefined || annee === null) return [...couvertes].reverse();
-    const base = couvertes.filter((d) => d.annee <= annee).pop() ?? couvertes[0];
-    return [base];
+    let i = 0;
+    while (i + 1 < couvertes.length && couvertes[i + 1].annee <= annee) i++;
+    // Nomenclature historique (2015-2022) : les codes absents sont cherchés dans la campagne suivante.
+    return couvertes[i].historique && couvertes[i + 1] ? [couvertes[i], couvertes[i + 1]] : [couvertes[i]];
   }
 
   const demandee = (o?: Options) => (o?.annee === undefined || o?.annee === null ? null : Number(o.annee));
@@ -126,8 +128,12 @@ export function creerApi(catalogue: readonly DonneesAnnee[]) {
     const c = normaliserCode(culture);
     const p = String(precision ?? '').trim().padStart(3, '0');
     if (!c || !/^\d{3}$/.test(p)) return null;
-    const d = candidates('cultures', options?.annee).find((x) => x.cultures[c]?.precisions?.[p] !== undefined);
-    if (!d) return null;
+    // Campagne qui connaît la culture : sans année, la plus récente qui a cette précision.
+    const d =
+      options?.annee === undefined || options?.annee === null
+        ? candidates('cultures', undefined).find((x) => x.cultures[c]?.precisions?.[p] !== undefined)
+        : candidates('cultures', options.annee).find((x) => c in x.cultures);
+    if (!d || d.cultures[c].precisions?.[p] === undefined) return null;
     return {
       type: 'precision',
       culture: c,

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error module .mjs sans déclaration de types
 import { creerValidateurs, validerAnnee } from '../scripts/validate.mjs';
 // @ts-expect-error module .mjs sans déclaration de types
-import { anneesDisponibles, lireAnnee } from '../scripts/lib/donnees.mjs';
+import { anneesDisponibles, lireAnnee, lireCampagne } from '../scripts/lib/donnees.mjs';
 
 const annees: number[] = anneesDisponibles();
 const validateurs = creerValidateurs();
@@ -30,11 +30,23 @@ describe('validation des YAML contre le schéma', () => {
     expect(v({ BTH: { ...ok, corrections: { libelle: { valeur_source: 'Y' } } } })).toBe(false); // motif manquant
   });
 
-  it('chaque campagne a des cultures et des chapitres', () => {
+  it('chaque campagne a des cultures et des chapitres (sauf la nomenclature historique, sans notice)', () => {
     for (const a of annees) {
       const d = lireAnnee(a);
       expect(Object.keys(d.cultures).length).toBeGreaterThan(100);
-      expect(Object.keys(d.chapitres).length).toBeGreaterThan(10);
+      if (!lireCampagne(a).historique) expect(Object.keys(d.chapitres).length).toBeGreaterThan(10);
     }
+  });
+
+  it('nomenclature historique 2015-2022 : 352 codes de la table IGN', () => {
+    expect(annees).toContain(2022);
+    expect(lireCampagne(2022)).toMatchObject({ historique: true, premiere_annee: 2015 });
+    expect(Object.keys(lireAnnee(2022).cultures)).toHaveLength(352);
+  });
+
+  it('le schéma de campagne.yml rejette les clés inconnues', () => {
+    expect(validateurs.campagne({ historique: true })).toBe(true);
+    expect(validateurs.campagne({ historique: false })).toBe(false);
+    expect(validateurs.campagne({ autre: 1 })).toBe(false);
   });
 });

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codes-pac/schema/campagne.schema.json",
+  "title": "Paramètres de la campagne (campagne.yml, facultatif)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "historique": {
+      "description": "Nomenclature historique du RPG, tirée d’une table IGN, sans notice : ni chapitre ni catégorie écorégime. Pour une année demandée couverte par cette campagne, un code absent est cherché dans la campagne suivante.",
+      "const": true
+    },
+    "premiere_annee": {
+      "description": "Première campagne couverte par cette nomenclature (information).",
+      "type": "integer",
+      "minimum": 2000
+    }
+  }
+}

@@ -122,7 +122,7 @@ describe('choix de la campagne', () => {
     expect(c?.annee_demandee).toBe(2099);
   });
   it('année antérieure à toutes : la plus ancienne', () => {
-    expect(getCulture('BTH', { annee: 2015 })?.annee).toBe(2023);
+    expect(getCulture('BTH', { annee: 2010 })?.annee).toBe(2022);
   });
   it('dérobées 2026 non publiées : repli sur 2025', () => {
     expect(getDerobee('DPH', { annee: 2026 })?.annee).toBe(2025);
@@ -140,6 +140,54 @@ describe('choix de la campagne', () => {
     expect(campagne2024.annee).toBe(2024);
     expect(campagne2024.getCulture('BTH', { annee: 2026 })?.annee).toBe(2024);
     expect(campagne2024.anneesDisponibles()).toEqual([2024]);
+  });
+});
+
+describe('nomenclature historique 2015-2022 (table IGN RPG.2022:codes_cultures)', () => {
+  it('les années 2015 à 2022 utilisent la table IGN', () => {
+    for (const annee of [2015, 2018, 2022]) {
+      expect(getCulture('BTH', { annee })).toMatchObject({ annee: 2022, annee_demandee: annee, chapitre: null });
+    }
+  });
+  it('codes disparus en 2023 (MIE, J6S)', () => {
+    expect(getCulture('MIE', { annee: 2019 })).toMatchObject({
+      libelle: 'Maïs ensilage',
+      groupe_rpg: { code: 2, annee: 2022 },
+      categorie_surface: null,
+      categorie_ecoregime: null,
+    });
+    expect(getCulture('J6S', { annee: 2016 })?.groupe_rpg?.code).toBe(11);
+    expect(getCulture('MIE')?.annee).toBe(2022); // sans année : seule la table historique le connaît
+    expect(getCulture('MIE', { annee: 2024 })).toBeNull();
+  });
+  it('codes qui ont changé de sens en 2023 (MPC, JNO)', () => {
+    expect(getCulture('JNO', { annee: 2020 })?.libelle).toBe('Jachère noire');
+    expect(getCulture('JNO', { annee: 2023 })?.libelle).toBe('Jachère sanitaire imposée par l’administration');
+    expect(getCulture('JNO')?.annee).toBe(DERNIERE);
+    expect(getCulture('MPC', { annee: 2021 })?.libelle).toMatch(/^Mélange de protéagineux/);
+  });
+  it('catégorie PP / CP déduite du groupe RPG', () => {
+    expect(getCulture('PPH', { annee: 2020 })?.categorie_surface).toBe('PP');
+    expect(getCulture('SPL', { annee: 2020 })?.categorie_surface).toBe('PP');
+    expect(getCulture('VRC', { annee: 2020 })?.categorie_surface).toBe('CP');
+    expect(getCulture('BTH', { annee: 2020 })?.categorie_surface).toBeNull();
+  });
+  it('code absent de la table : repli sur la campagne 2023', () => {
+    const c = getCulture('JAC', { annee: 2020 });
+    expect(c).toMatchObject({ annee: 2023, annee_demandee: 2020 });
+    expect(getCulture('BTH', { annee: 2020 })?.precisions).toEqual({}); // pas de précisions de 2023 pour un code de la table
+    expect(getPrecision('BTH', '001', { annee: 2020 })).toBeNull();
+  });
+  it('groupes et dérobées', () => {
+    expect(getGroupe(18, { annee: 2017 })).toMatchObject({ libelle: 'Prairies permanentes', annee: 2022 });
+    expect(getDerobee('DPH', { annee: 2020 })?.annee).toBe(2023);
+    const p = decodeParcelle({ code_cultu: 'MIE', code_group: '2' }, { annee: 2018 });
+    expect(p.culture?.libelle).toBe('Maïs ensilage');
+    expect(p.inconnus).toEqual([]);
+  });
+  it('recherche : la table historique d’abord, puis 2023', () => {
+    expect(searchCultures('mais ensilage', { annee: 2018 }).map((c) => c.code)).toContain('MIE');
+    expect(searchCultures('mais ensilage', { annee: 2024 }).map((c) => c.code)).not.toContain('MIE');
   });
 });
 

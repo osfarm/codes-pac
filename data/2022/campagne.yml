@@ -1,0 +1,4 @@
+# Nomenclature historique du RPG (table IGN RPG.2022:codes_cultures), valable de 2015 à 2022.
+# Pour une année demandée jusqu’à 2022, un code absent de cette table est cherché dans la campagne suivante.
+historique: true
+premiere_annee: 2015

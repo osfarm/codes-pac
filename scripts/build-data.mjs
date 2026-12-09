@@ -7,7 +7,7 @@
 // Option --ts-only : ne génère que src/generated (tests, lint).
 import fs from 'node:fs';
 import path from 'node:path';
-import { anneesDisponibles, lireAnnee, RACINE } from './lib/donnees.mjs';
+import { anneesDisponibles, lireAnnee, lireCampagne, RACINE } from './lib/donnees.mjs';
 import { validerAnnee, creerValidateurs } from './validate.mjs';
 
 const tsSeulement = process.argv.includes('--ts-only');
@@ -46,7 +46,8 @@ function runtime(annee, brut) {
     const { corrections: _c, ...reste } = e;
     derobees[code] = reste;
   }
-  return { annee, cultures, derobees, groupes: brut.groupes, chapitres: brut.chapitres };
+  const historique = lireCampagne(annee).historique === true ? { historique: true } : {};
+  return { annee, ...historique, cultures, derobees, groupes: brut.groupes, chapitres: brut.chapitres };
 }
 
 const csv = (lignes) =>
@@ -91,7 +92,7 @@ for (const annee of annees) {
   );
 
   if (!tsSeulement) {
-    fs.writeFileSync(path.join(DIST, `${annee}.json`), `${JSON.stringify({ ...brut, annee })}\n`);
+    fs.writeFileSync(path.join(DIST, `${annee}.json`), `${JSON.stringify({ annee, ...lireCampagne(annee), ...brut })}\n`);
     const lignes = [
       ['type', 'code', 'libelle', 'chapitre', 'chapitre_libelle', 'categorie_surface', 'categorie_ecoregime', 'groupe_rpg', 'groupe_rpg_libelle', 'nb_precisions', 'hors_notice', 'note'],
     ];

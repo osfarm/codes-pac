@@ -49,6 +49,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./2022": {
+      "import": {
+        "types": "./dist/annees/2022.d.ts",
+        "default": "./dist/annees/2022.js"
+      },
+      "require": {
+        "types": "./dist/annees/2022.d.cts",
+        "default": "./dist/annees/2022.cjs"
+      }
+    },
     "./2023": {
       "import": {
         "types": "./dist/annees/2023.d.ts",
@@ -106,6 +116,7 @@
     "test": "node scripts/build-data.mjs --ts-only && vitest run",
     "nouvelle-annee": "node scripts/nouvelle-annee.mjs",
     "import": "node scripts/import.mjs",
+    "import-historique": "node scripts/import-historique.mjs",
     "prepublishOnly": "npm run validate && npm run build && npm test"
   },
   "devDependencies": {
