@@ -103,7 +103,7 @@ Chaque point d’entrée est un module ESM autonome, sans import :
 
 ```html
 <script type="module">
-  import { getCulture } from 'https://cdn.jsdelivr.net/npm/@osfarm/codes-pac@0.1.0/dist/annees/2025.js';
+  import { getCulture } from 'https://cdn.jsdelivr.net/npm/@osfarm/codes-pac@0.2.0/dist/annees/2025.js';
   console.log(getCulture('PPH').libelle);
 </script>
 ```
@@ -144,7 +144,7 @@ Python :
 ```python
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/npm/@osfarm/codes-pac@0.1.0/dist/data/2024.json"
+url = "https://cdn.jsdelivr.net/npm/@osfarm/codes-pac@0.2.0/dist/data/2024.json"
 data = json.load(urllib.request.urlopen(url))   # ou open("node_modules/@osfarm/codes-pac/dist/data/2024.json")
 
 def libelle(code):

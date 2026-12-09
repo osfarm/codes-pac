@@ -1,6 +1,6 @@
 {
   "name": "@osfarm/codes-pac",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Conversion des codes cultures PAC (BTH, PPH, DPH…) en libellés et métadonnées, par campagne. Données YAML compilées, zéro dépendance.",
   "keywords": [
     "pac",
