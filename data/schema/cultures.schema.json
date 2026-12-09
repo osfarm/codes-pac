@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codes-pac/schema/cultures.schema.json",
+  "title": "Cultures principales (cultures.yml)",
+  "type": "object",
+  "propertyNames": { "$ref": "definitions.schema.json#/$defs/code" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["libelle", "chapitre", "categorie_surface", "categorie_ecoregime", "groupe_rpg"],
+    "additionalProperties": false,
+    "properties": {
+      "libelle": { "$ref": "definitions.schema.json#/$defs/texte" },
+      "chapitre": {
+        "description": "Numéro du chapitre de la notice (voir chapitres.yml) ; null pour un code hors notice.",
+        "type": ["string", "null"],
+        "pattern": "^[0-9]+(\\.[0-9]+)*$"
+      },
+      "categorie_surface": {
+        "description": "Catégorie de surface agricole : TA terre arable, PP prairie ou pâturage permanent, CP culture permanente, TA/CP et TA/CP/PP selon les cultures (inter-rangs), SB surface boisée, NA non admissible, SELON_PARCELLE selon la catégorie de la parcelle associée.",
+        "enum": ["TA", "PP", "CP", "TA/CP", "TA/CP/PP", "SB", "NA", "SELON_PARCELLE", null]
+      },
+      "categorie_ecoregime": {
+        "description": "Catégorie écorégime telle qu’écrite dans la source (tiret séparateur normalisé en « – »).",
+        "enum": [
+          "TA – Céréales d’hiver",
+          "TA – Céréales de printemps",
+          "TA – Oléagineux d’hiver",
+          "TA – Oléagineux de printemps",
+          "TA – Plantes sarclées",
+          "TA – Prairies temporaires et jachères",
+          "TA – Protéagineux et légumineuses fourragères",
+          "TA – Autres cultures",
+          "CP gérée comme une TA – Autres cultures",
+          "CP",
+          "PP",
+          "Non prise en compte",
+          "Selon les cultures présentes",
+          "Selon la catégorie de la parcelle associée",
+          "Selon parcelle",
+          "(sans objet)",
+          "sans objet",
+          "Sans objet",
+          null
+        ]
+      },
+      "precisions": {
+        "description": "Codes précision propres à cette culture (3 chiffres) → libellé.",
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "pattern": "^[0-9]{3}$" },
+        "additionalProperties": { "$ref": "definitions.schema.json#/$defs/texte" }
+      },
+      "groupe_rpg": {
+        "description": "CODE_GROUP du RPG (voir groupes.yml) ; null si la table IGN de l’année n’est pas publiée.",
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "maximum": 28
+      },
+      "hors_notice": {
+        "const": true,
+        "description": "Code présent dans les tables IGN du RPG mais absent de la notice telepac."
+      },
+      "note": { "$ref": "definitions.schema.json#/$defs/note" },
+      "corrections": { "$ref": "definitions.schema.json#/$defs/corrections" }
+    }
+  }
+}

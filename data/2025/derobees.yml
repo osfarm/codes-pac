@@ -1,0 +1,149 @@
+# Cultures dérobées (CULTURE_D1 / CULTURE_D2 du RPG) – campagne 2025.
+# Une entrée par code, triée par code. Sources : voir SOURCES.md.
+
+CSO:
+  libelle: Culture derobee sans objet
+  hors_notice: true
+  note: Code présent dans la table IGN REF_CULTURES_DEROBEES_2025.csv, absent de la notice telepac.
+
+DBM:
+  libelle: Brôme
+
+DBR:
+  libelle: Bourrache
+
+DCF:
+  libelle: Chou fourrager
+
+DCI:
+  libelle: Culture identique
+  hors_notice: true
+  note: Code présent dans la table IGN REF_CULTURES_DEROBEES_2025.csv, absent de la notice telepac.
+
+DCM:
+  libelle: Cameline
+
+DCR:
+  libelle: Cresson alénois
+
+DCZ:
+  libelle: Colza
+
+DDC:
+  libelle: Dactyle
+
+DFL:
+  libelle: Fléole
+
+DFN:
+  libelle: Fenugrec
+
+DFT:
+  libelle: Fétuque
+
+DFV:
+  libelle: Féverole
+
+DGS:
+  libelle: Gesse cultivée
+
+DLL:
+  libelle: Lentille
+
+DLN:
+  libelle: Lin
+
+DLP:
+  libelle: Lupin (blanc, bleu, jaune)
+
+DLT:
+  libelle: Lotier corniculé
+
+DLZ:
+  libelle: Luzerne cultivée
+
+DMD:
+  libelle: Moutarde
+
+DMH:
+  libelle: Moha
+
+DML:
+  libelle: Millet jaune, perlé
+
+DMN:
+  libelle: Minette
+
+DMT:
+  libelle: Mélilot
+
+DNG:
+  libelle: Nyger
+
+DNR:
+  libelle: Culture non repertoriee
+  hors_notice: true
+  note: Code présent dans la table IGN REF_CULTURES_DEROBEES_2025.csv, absent de la notice telepac.
+
+DNT:
+  libelle: Navette
+
+DNV:
+  libelle: Navet
+
+DPC:
+  libelle: Pois chiche
+
+DPH:
+  libelle: Phacélie
+
+DPS:
+  libelle: Pois
+
+DPT:
+  libelle: Pâturin commun
+
+DRD:
+  libelle: Radis (fourrager, chinois)
+
+DRG:
+  libelle: Ray-grass
+
+DRQ:
+  libelle: Roquette
+
+DSD:
+  libelle: Serradelle
+
+DSF:
+  libelle: Sorgho fourrager
+
+DSG:
+  libelle: Seigle
+
+DSH:
+  libelle: Sous semis d'herbe ou de légumineuses
+
+DSJ:
+  libelle: Soja
+
+DSN:
+  libelle: Sainfoin
+
+DSR:
+  libelle: Sarrasin
+
+DTN:
+  libelle: Tournesol
+
+DTR:
+  libelle: Trèfle
+
+DVN:
+  libelle: Avoine
+
+DVS:
+  libelle: Vesce
+
+DXF:
+  libelle: X-Festulolium

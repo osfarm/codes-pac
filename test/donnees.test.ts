@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+// Scripts d’outillage en JavaScript (non typés) : on teste ici les données et leur schéma.
+// @ts-expect-error module .mjs sans déclaration de types
+import { creerValidateurs, validerAnnee } from '../scripts/validate.mjs';
+// @ts-expect-error module .mjs sans déclaration de types
+import { anneesDisponibles, lireAnnee } from '../scripts/lib/donnees.mjs';
+
+const annees: number[] = anneesDisponibles();
+const validateurs = creerValidateurs();
+
+describe('validation des YAML contre le schéma', () => {
+  it('au moins 2023 à 2026', () => {
+    expect(annees).toEqual(expect.arrayContaining([2023, 2024, 2025, 2026]));
+  });
+
+  it.each(annees)('data/%i est valide (schéma + références croisées)', (annee) => {
+    expect(validerAnnee(annee, validateurs)).toEqual([]);
+  });
+
+  it('le schéma rejette les entrées invalides', () => {
+    const v = validateurs.cultures;
+    const ok = { libelle: 'X', chapitre: '1.1', categorie_surface: 'TA', categorie_ecoregime: 'CP', groupe_rpg: 1 };
+    expect(v({ BTH: ok })).toBe(true);
+    expect(v({ bth: ok })).toBe(false); // code en minuscules
+    expect(v({ BTHX: ok })).toBe(false); // 4 caractères
+    expect(v({ BTH: { ...ok, categorie_surface: 'XX' } })).toBe(false);
+    expect(v({ BTH: { ...ok, categorie_ecoregime: 'TA - Céréales d’hiver' } })).toBe(false); // tiret non normalisé
+    expect(v({ BTH: { ...ok, precisions: { '1': 'a' } } })).toBe(false);
+    expect(v({ BTH: { ...ok, champ_inconnu: 1 } })).toBe(false);
+    expect(v({ BTH: { ...ok, corrections: { libelle: { valeur_source: 'Y' } } } })).toBe(false); // motif manquant
+  });
+
+  it('chaque campagne a des cultures et des chapitres', () => {
+    for (const a of annees) {
+      const d = lireAnnee(a);
+      expect(Object.keys(d.cultures).length).toBeGreaterThan(100);
+      expect(Object.keys(d.chapitres).length).toBeGreaterThan(10);
+    }
+  });
+});

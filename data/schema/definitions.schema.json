@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codes-pac/schema/definitions.schema.json",
+  "title": "Définitions communes",
+  "$defs": {
+    "code": {
+      "description": "Code culture : 3 caractères, lettre majuscule puis lettres majuscules ou chiffres.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{2}$"
+    },
+    "texte": { "type": "string", "minLength": 1, "pattern": "^\\S(.*\\S)?$" },
+    "note": {
+      "description": "Commentaire libre, saisi à la main, conservé par l’import.",
+      "type": "string",
+      "minLength": 1
+    },
+    "corrections": {
+      "description": "Corrections manuelles d’une valeur de la source. Clé : champ corrigé (ex. libelle, precisions.001). L’import conserve la valeur corrigée tant que la source vaut encore valeur_source.",
+      "type": "object",
+      "propertyNames": { "pattern": "^(libelle|chapitre|categorie_surface|categorie_ecoregime|precisions(\\.[0-9]{3})?)$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["valeur_source", "motif"],
+        "additionalProperties": false,
+        "properties": {
+          "valeur_source": { "description": "Valeur fournie par la source (null si absente)." },
+          "motif": { "type": "string", "minLength": 10, "description": "Justification, avec la référence (document, page)." }
+        }
+      }
+    }
+  }
+}

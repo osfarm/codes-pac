@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Validation des données (schéma YAML + références)
+        run: npm run validate
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Le package s’installe et se charge (ESM, CJS, CLI)
+        run: |
+          npm pack
+          mkdir /tmp/essai && cd /tmp/essai && npm init -y >/dev/null
+          npm install "$GITHUB_WORKSPACE"/osfarm-codes-pac-*.tgz
+          node --input-type=module -e "import { getCulture } from '@osfarm/codes-pac'; if (getCulture('BTH')?.code !== 'BTH') process.exit(1)"
+          node -e "const { getCulture } = require('@osfarm/codes-pac/2025'); if (getCulture('PPH')?.annee !== 2025) process.exit(1)"
+          npx codes-pac DPH --annee 2024

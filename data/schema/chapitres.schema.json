@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codes-pac/schema/chapitres.schema.json",
+  "title": "Chapitres de la notice (chapitres.yml)",
+  "type": "object",
+  "propertyNames": { "pattern": "^[0-9]+(\\.[0-9]+)*$" },
+  "additionalProperties": { "$ref": "definitions.schema.json#/$defs/texte" }
+}

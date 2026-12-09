@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codes-pac/schema/derobees.schema.json",
+  "title": "Cultures dérobées (derobees.yml)",
+  "type": "object",
+  "propertyNames": { "$ref": "definitions.schema.json#/$defs/code" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["libelle"],
+    "additionalProperties": false,
+    "properties": {
+      "libelle": { "$ref": "definitions.schema.json#/$defs/texte" },
+      "hors_notice": { "const": true, "description": "Code présent dans les tables IGN du RPG mais absent de la notice telepac." },
+      "note": { "$ref": "definitions.schema.json#/$defs/note" },
+      "corrections": { "$ref": "definitions.schema.json#/$defs/corrections" }
+    }
+  }
+}
